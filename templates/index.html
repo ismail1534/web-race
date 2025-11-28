@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flag Shop Again?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            color: #333;
+        }
+        
+        h1 {
+            color: #2a2a72;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #856404;
+        }
+        
+        .form-group {
+            margin: 25px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        
+        button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background: #1e3c72;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .result-box.show {
+            display: block;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        
+        .message {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .ticket-id {
+            font-family: 'Courier New', monospace;
+            background: #f4f4f4;
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        .flag {
+            font-family: 'Courier New', monospace;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+        
+        .button-group {
+            margin-top: 20px;
+        }
+        
+        .hint-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .hint-section h3 {
+            color: #2a2a72;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flag Shop 2.0</h1>
+        <p style="margin-bottom: 10px;">Welcome to the flag shop. A remake of the OG flag shop or maybe not?</p>
+        
+        <div class="alert">
+            <strong>GAME:</strong> If you want the flag, simply buy it. Collect vouchers to redeem your prize!
+        </div>
+        
+        <form id="bookForm">
+            <div class="form-group">
+                <label for="user">Name:</label>
+                <input type="text" id="user" name="user" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit">Grab a Voucher</button>
+                <button type="button" class="btn-secondary" id="checkBtn">Check Vouchers</button>
+                <button type="button" class="btn-success" id="flagBtn">Buy Flag</button>
+            </div>
+        </form>
+        
+        <div id="bookResult" class="result-box"></div>
+        <div id="checkResult" class="result-box"></div>
+        <div id="flagResult" class="result-box"></div>
+        
+        <div class="hint-section">
+            <h3>Challenge Objective</h3>
+            <p>Obtain <strong>at least 5 vouchers</strong> with your name to claim the flag.</p>
+        </div>
+    </div>
+    
+    <script>
+        function showResult(elementId, className, html) {
+            const el = document.getElementById(elementId);
+            el.className = 'result-box show ' + className;
+            el.innerHTML = html;
+        }
+        
+        function hideResult(elementId) {
+            const el = document.getElementById(elementId);
+            el.className = 'result-box';
+            el.innerHTML = '';
+        }
+        
+        function getUser() {
+            const user = document.getElementById('user').value.trim();
+            if (!user) {
+                alert('Please enter your name first.');
+                return null;
+            }
+            return user;
+        }
+        
+        // Grab voucher
+        document.getElementById('bookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = getUser();
+            if (!user) return;
+            
+            hideResult('bookResult');
+            
+            fetch('/acquire?user=' + encodeURIComponent(user))
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        showResult('bookResult', 'success',
+                            '<p class="message"><strong>✅ Voucher acquired successfully!</strong></p>' +
+                            '<p class="message">Voucher ID: <span class="ticket-id">' + data.ticket + '</span></p>' +
+                            '<p class="message">Total vouchers for ' + user + ': <strong>' + data.total_tickets + '</strong></p>'
+                        );
+                    } else if (data.status === 'sold_out') {
+                        showResult('bookResult', 'error',
+                            '<p class="message"><strong>❌ ' + data.message + '</strong></p>'
+                        );
+                    } else {
+                        showResult('bookResult', 'error',
+                            '<p class="message"><strong>❌ Error:</strong> ' + (data.message || data.status) + '</p>'
+                        );
+                    }
+                })
+                .catch(err => {
+                    showResult('bookResult', 'error',
+                        '<p class="message"><strong>❌ Network error:</strong> ' + err.message + '</p>'
+                    );
+                });
+        });
+        
+        // Check vouchers
+        document.getElementById('checkBtn').addEventListener('click', function() {
+            const user = getUser();
+            if (!user) return;
+            
+            hideResult('checkResult');
+            
+            fetch('/redeem?user=' + encodeURIComponent(user))
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        if (data.count === 0) {
+                            showResult('checkResult', 'warning',
+                                '<p class="message"><strong>📋 No vouchers found</strong></p>' +
+                                '<p class="message">You haven\'t acquired any vouchers yet.</p>'
+                            );
+                        } else {
+                            let ticketList = data.tickets.map(t => 
+                                '<span class="ticket-id">' + t + '</span>'
+                            ).join('<br>');
+                            showResult('checkResult', 'info',
+                                '<p class="message"><strong>🎟️ Your Vouchers (' + data.count + '):</strong></p>' +
+                                '<div style="margin-top: 10px;">' + ticketList + '</div>'
+                            );
+                        }
+                    } else {
+                        showResult('checkResult', 'error',
+                            '<p class="message"><strong>❌ Error:</strong> ' + (data.message || data.status) + '</p>'
+                        );
+                    }
+                })
+                .catch(err => {
+                    showResult('checkResult', 'error',
+                        '<p class="message"><strong>❌ Network error:</strong> ' + err.message + '</p>'
+                    );
+                });
+        });
+        
+        // Claim flag
+        document.getElementById('flagBtn').addEventListener('click', function() {
+            const user = getUser();
+            if (!user) return;
+            
+            hideResult('flagResult');
+            
+            fetch('/flag?user=' + encodeURIComponent(user))
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'success' && data.flag) {
+                        showResult('flagResult', 'success',
+                            '<p class="message"><strong>🎉 CONGRATULATIONS!</strong></p>' +
+                            '<p class="message">' + data.message + '</p>' +
+                            '<div class="flag">' + data.flag + '</div>'
+                        );
+                    } else if (data.status === 'not_enough_tickets') {
+                        showResult('flagResult', 'warning',
+                            '<p class="message"><strong>⚠️ Not Enough Vouchers</strong></p>' +
+                            '<p class="message">' + data.message + '</p>'
+                        );
+                    } else {
+                        showResult('flagResult', 'error',
+                            '<p class="message"><strong>❌ Error:</strong> ' + (data.message || data.status) + '</p>'
+                        );
+                    }
+                })
+                .catch(err => {
+                    showResult('flagResult', 'error',
+                        '<p class="message"><strong>❌ Network error:</strong> ' + err.message + '</p>'
+                    );
+                });
+        });
+    </script>
+</body>
+</html>
